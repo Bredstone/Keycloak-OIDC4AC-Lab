@@ -52,7 +52,7 @@ continue with the installation instructions below.
 The modified server is maintained in
 [Bredstone/keycloak-OIDC4AC](https://github.com/Bredstone/keycloak-OIDC4AC/tree/oidc4ac-implementation).
 This lab pins its source to commit
-[b66addd](https://github.com/Bredstone/keycloak-OIDC4AC/commit/b66adddd898b37b5dd5eb95ff3869db1ce13e513)
+[d815024](https://github.com/Bredstone/keycloak-OIDC4AC/commit/d8150249783a11f17769271c1ade9f881b837c6f)
 for repeatable builds.
 
 ## Documentation
@@ -68,7 +68,7 @@ The repository contains the laboratory and the pinned Keycloak source as the
 source of that pinned submodule:
 
 - `keycloak-oidc4ac/` — a Git submodule pinned to the Keycloak
-  implementation commit (`b66addd`) on the
+  implementation commit (`d815024`) on the
   `oidc4ac-implementation` branch.
 - `config/` — the disposable `oidc4ac` realm import.
 - `test-client/` — the Flask relying-party workbench.
@@ -194,7 +194,7 @@ cd Keycloak-OIDC4AC-Lab
 
 The lab uses the pinned Keycloak submodule. If the submodule is
 missing or not initialized, the helper falls back to a managed checkout of the
-pinned commit `b66adddd898b37b5dd5eb95ff3869db1ce13e513`. To use a different
+pinned commit `d8150249783a11f17769271c1ade9f881b837c6f`. To use a different
 local checkout, set `OIDC4AC_LAB_KEYCLOAK_REPO` before starting the build.
 
 Start the complete laboratory:

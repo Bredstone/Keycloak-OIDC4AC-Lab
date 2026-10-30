@@ -94,7 +94,7 @@ resolve_keycloak_repo() {
     fi
 
     local url=${OIDC4AC_LAB_KEYCLOAK_REPO_URL:-https://github.com/Bredstone/keycloak-OIDC4AC.git}
-    local ref=${OIDC4AC_LAB_KEYCLOAK_REF:-b66adddd898b37b5dd5eb95ff3869db1ce13e513}
+    local ref=${OIDC4AC_LAB_KEYCLOAK_REF:-d8150249783a11f17769271c1ade9f881b837c6f}
 
     if [[ ! -e "$checkout" ]]; then
         echo "Downloading Keycloak implementation from $url ($ref)..." >&2

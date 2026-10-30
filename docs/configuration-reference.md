@@ -41,7 +41,7 @@ For fallback checkouts, the source helper fetches:
 
 ```text
 Repository: https://github.com/Bredstone/keycloak-OIDC4AC.git
-Ref:        b66adddd898b37b5dd5eb95ff3869db1ce13e513
+Ref:        d8150249783a11f17769271c1ade9f881b837c6f
 Checkout:   .runtime/keycloak-source
 ```
 
