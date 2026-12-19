@@ -3,7 +3,8 @@
   "enabled": true,
   "displayName": "OIDC4AC Native Feature Lab",
   "attributes": {
-    "oidc4ac.enabled": "true"
+    "oidc4ac.enabled": "true",
+    "oidc4ac.disclosure.allowed": "default:amr_metadata.iss,default:amr_metadata.location,requested:amr_properties.pwd_derivation_algorithm,requested:amr_properties.pwd_iterations,requested:amr_properties.pwd_last_updated_at,requested:amr_properties.otp_algorithm,requested:amr_properties.otp_delivery_method,requested:amr_properties.otp_format,requested:amr_properties.otp_length,requested:amr_properties.otp_time_to_live,requested:amr_properties.email_verification_method"
   },
   "smtpServer": {
     "host": "localhost",

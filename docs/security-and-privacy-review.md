@@ -36,8 +36,10 @@ identifier.
 The snapshot carries no credential identifier. Every delivery location retains
 the complete set of method executions relied upon by the authorization, with
 each method's identifier and mandatory execution `time`. A constrained
-location minimizes only optional metadata and properties; a `null` request
-receives all available optional fields. ID Token and UserInfo may therefore
+location minimizes only optional metadata and properties. Without a stored
+disclosure policy, optional fields are sent only to requests that name them, so
+a `null` request receives method identifiers and execution times. The lab realm
+also releases `iss` and `location` by default. ID Token and UserInfo may therefore
 differ while referring to the same immutable execution set. This means method
 identifiers and timestamps remain meaningful authentication-context disclosure
 and must be requested only when needed.

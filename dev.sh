@@ -333,9 +333,27 @@ test_disabled() {
     return "$result"
 }
 
+test_restart() {
+    clean_docker_services
+    build_keycloak
+    build_provider
+    compose --profile browser-e2e up --build -d keycloak browser-test-client
+    local result=0
+    if ! wait_for_url "http://localhost:8186/realms/oidc4ac" 120 \
+        || ! wait_for_url "http://localhost:5003/healthz" 60; then
+        echo "dev.sh: the restart lab did not become ready" >&2
+        result=1
+    else
+        python3 "$ROOT_DIR/tests/snapshot-loss.py" || result=$?
+    fi
+    compose --profile browser-e2e rm --stop --force keycloak browser-test-client smtp4dev >/dev/null 2>&1 || true
+    return "$result"
+}
+
 test_all() {
     test_http
     test_disabled
+    test_restart
     test_browser
 }
 
@@ -401,9 +419,10 @@ Build and checks:
   verify           Start the lab and run discovery/readiness checks
 
 Tests:
-  test-http        Run the 37 HTTP end-to-end scenarios
+  test-http        Run the 38 HTTP end-to-end scenarios
   test-browser     Run the virtual-CTAP2 browser scenarios
   test-disabled    Run the feature-disabled regression
+  test-restart     Check token refresh after a restart loses the snapshots
   test             Run all lab suites
 
 Other:
@@ -452,6 +471,7 @@ case "$command" in
     test-http) test_http ;;
     test-browser) test_browser ;;
     test-disabled) test_disabled ;;
+    test-restart) test_restart ;;
     test) test_all ;;
     compose)
         compose "$@"

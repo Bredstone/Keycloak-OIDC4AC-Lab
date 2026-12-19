@@ -76,6 +76,20 @@ See [Creating a custom authentication method with the SPI](custom-authentication
 **Expected result:** the feature-disabled profile does not advertise or process
 OIDC4AC requests while the ordinary Keycloak/OIDC paths remain available.
 
+## Snapshot loss
+
+**Command:**
+
+```bash
+./dev.sh test-restart
+```
+
+**Expected resources:** the same environment as the browser suite.
+
+**Expected result:** Keycloak keeps grant snapshots only in memory. After a
+restart, online and offline refresh still succeed, but the new ID Token and
+UserInfo response omit `amr_details` instead of describing another event.
+
 ## Code quality and environment status
 
 **Commands:**

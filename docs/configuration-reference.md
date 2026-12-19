@@ -41,7 +41,7 @@ For fallback checkouts, the source helper fetches:
 
 ```text
 Repository: https://github.com/Bredstone/keycloak-OIDC4AC.git
-Ref:        d8150249783a11f17769271c1ade9f881b837c6f
+Ref:        ef199eb5e57073a1f16bbef856eece4dfa216886
 Checkout:   .runtime/keycloak-source
 ```
 
@@ -86,6 +86,10 @@ disabled profiles have their own fixed ports.
 `config/realm-import.json` imports realm `oidc4ac` with:
 
 - OIDC4AC enabled for the realm;
+- a disclosure policy (`oidc4ac.disclosure.allowed`) that releases the executor
+  (`iss`) and the client IP address (`location`) by default, so that tests can
+  inspect them, and the remaining fields only on request. Without a stored
+  policy, Keycloak sends every optional field only on request;
 - the `oidc4ac lab browser` browser flow;
 - the OIDC4AC factor planner and `oidc4ac-factors` container;
 - configured `pwd`, `otp`, `pop`, and `email` factor subflows;

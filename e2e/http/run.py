@@ -613,6 +613,7 @@ def test_realm_and_client_disclosure_policy_is_enforced() -> None:
     base = ISSUER.split("/realms/", 1)[0]
     headers = {"Authorization": f"Bearer {admin_token()}", "Content-Type": "application/json"}
     endpoint = f"{base}/admin/realms/oidc4ac/ui-ext/oidc4ac"
+    lab_policy = realm_disclosure_modes()
     payload = {
         "clientId": "oidc4ac-test-client",
         "realmDisclosureModes": {
@@ -684,6 +685,51 @@ def test_realm_and_client_disclosure_policy_is_enforced() -> None:
         payload["clientDisclosureModes"] = {}
         payload["clientPolicyUpdate"] = True
         requests.put(endpoint, headers=headers, json=payload, timeout=15)
+        realm_disclosure_modes(lab_policy)
+
+
+def realm_disclosure_modes(update: dict[str, str] | None = None) -> dict[str, str]:
+    """Read the stored realm policy, or replace it; an empty update removes it."""
+    endpoint = f"{ISSUER.split('/realms/', 1)[0]}/admin/realms/oidc4ac/ui-ext/oidc4ac"
+    headers = {"Authorization": f"Bearer {admin_token()}", "Content-Type": "application/json"}
+    if update is None:
+        response = requests.get(endpoint, headers=headers, timeout=15)
+    else:
+        response = requests.put(endpoint, headers=headers, json={
+            "realmDisclosureModes": update, "realmPolicyUpdate": True, "clientPolicyUpdate": False,
+        }, timeout=15)
+    check(response.status_code == 200, f"Realm disclosure policy endpoint returned HTTP {response.status_code}.")
+    return response.json()["realmDisclosureModes"]
+
+
+def test_optional_fields_wait_for_a_request_unless_released_by_default() -> None:
+    """Requests that name no fields receive only what the realm policy releases by default."""
+    unnamed = {"null": None, "essential": {"essential": True}, "method-only": {"essential": True, **method("pwd")}}
+
+    def received(request: dict[str, Any] | None) -> list[dict[str, Any]]:
+        result = authorize({"id_token": {"amr_details": request}, "userinfo": {"amr_details": request}}).require_success()
+        return [detail_map(result.json_section(section))["pwd"]
+                for section in ("Verified ID Token", "Access-token-bound UserInfo")]
+
+    for label, request in unnamed.items():
+        for detail in received(request):
+            check(set(detail["amr_metadata"]) == {"time", "iss", "location"} and "amr_properties" not in detail,
+                  f"The lab policy did not release exactly iss and location to a {label} request.")
+
+    lab_policy = realm_disclosure_modes()
+    try:
+        realm_disclosure_modes({})
+        for label, request in unnamed.items():
+            for detail in received(request):
+                check(set(detail["amr_metadata"]) == {"time"} and "amr_properties" not in detail,
+                      f"Without a stored policy, a {label} request received a field that it did not name.")
+        named = {"essential": True, **method("pwd")}
+        named["amr_metadata"]["location"] = None
+        for detail in received(named):
+            check(set(detail["amr_metadata"]) == {"time", "location"},
+                  "Without a stored policy, a request naming location did not receive exactly that field.")
+    finally:
+        realm_disclosure_modes(lab_policy)
 
 
 def test_unmet_error_response_modes() -> None:
@@ -853,10 +899,10 @@ def test_null_claim_requests_complete_event_without_method_requirement() -> None
     id_token = result.json_section("Verified ID Token")
     userinfo = result.json_section("Access-token-bound UserInfo")
     id_details, userinfo_details = assert_complete_event(id_token, userinfo, {"pwd"})
-    check("amr_properties" in id_details["pwd"],
-          "A null claim request did not return available password properties.")
-    check("amr_properties" in userinfo_details["pwd"],
-          "A null claim request did not return available UserInfo properties.")
+    check("iss" in id_details["pwd"]["amr_metadata"],
+          "A null claim request did not return the metadata released by default.")
+    check("iss" in userinfo_details["pwd"]["amr_metadata"],
+          "A null claim request did not return the UserInfo metadata released by default.")
 
 
 def test_essential_claim_without_expression_requests_complete_event() -> None:
@@ -1219,6 +1265,7 @@ def main() -> int:
         ("client and redirect validation", test_client_and_redirect_validation_precedes_authentication),
         ("configured factor flow is visible to the admin API", test_admin_api_exposes_configured_factor_container),
         ("realm and client disclosure policy", test_realm_and_client_disclosure_policy_is_enforced),
+        ("optional fields wait for a request by default", test_optional_fields_wait_for_a_request_unless_released_by_default),
         ("query, fragment, and form_post error modes", test_unmet_error_response_modes),
         ("JARM error response mode", test_unmet_error_jarm_response_mode),
         ("essential password, freshness, and refresh snapshot", test_essential_password_and_refresh),

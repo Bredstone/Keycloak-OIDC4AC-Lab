@@ -7,7 +7,8 @@ dissertation *Extending OpenID Connect for Context-Aware Authentication*
 
 All recorded results used the implementation at commit
 [`d815024`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/d8150249783a11f17769271c1ade9f881b837c6f),
-the one pinned by this laboratory. Every script runs from the repository root
+which precedes the one now pinned by this laboratory. To repeat them with that
+version, check out laboratory commit `9e0aa74`. Every script runs from the repository root
 and uses its own Docker Compose project, so it does not stop a laboratory
 started with `./dev.sh`.
 
