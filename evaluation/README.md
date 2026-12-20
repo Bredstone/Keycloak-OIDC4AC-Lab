@@ -5,7 +5,7 @@ compatibility, and quantitative evaluation of OIDC4AC reported in the
 dissertation *Extending OpenID Connect for Context-Aware Authentication*
 (Section 7). It is an audit artifact, not a claim of production performance.
 
-The functional, compatibility, and message-size results used the implementation
+The functional, compatibility, conformance, and message-size results used the implementation
 at commit [`ef199eb`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/ef199eb5e57073a1f16bbef856eece4dfa216886),
 the one pinned by this laboratory. The processing times used its predecessor
 [`d815024`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/d8150249783a11f17769271c1ade9f881b837c6f);
@@ -42,6 +42,29 @@ The recorded output is `compatibility/compatibility-matrix-result.txt`. The
 matrix exercises configurations of the laboratory's reference RP rather than an
 independently developed RP, so it is evidence of implementation-level
 compatibility only.
+
+## Conformance suite
+
+```sh
+evaluation/conformance/run-conformance.sh [output-dir]
+```
+
+The script runs the Basic OP plan of the OpenID Foundation's
+[conformance suite](https://gitlab.com/openid/conformance-suite) (release 5.3.5)
+against two servers: the official Keycloak 26.7.0 distribution and the
+implementation with OIDC4AC enabled and the factor planner in its browser flow.
+It needs the distribution that `./dev.sh` builds and network access to download
+the suite. Nothing is published outside the Compose
+network or sent to the OpenID Foundation.
+
+`conformance/compare.py` compares both results condition by condition. In the
+run recorded on 2026-12-20, the 35 modules had the same outcome on both servers:
+28 passed, 4 finished with warnings, 3 asked for a visual review, and none
+failed. The warnings come from Keycloak returning profile claims that the
+request did not name. The reviewed pages are two repeated logins and the error
+for an unregistered redirect URI, as expected. `conformance/results/` holds the
+summary and the suite's exported logs. The suite does not test `amr_details`,
+and this run is not a certification.
 
 ## Message sizes
 

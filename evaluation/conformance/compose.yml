@@ -1,0 +1,74 @@
+# Conformance suite and the two Keycloak servers it tests, in an isolated
+# network without published ports. Used by run-conformance.sh.
+name: oidc4ac-conformance
+
+services:
+  mongodb:
+    image: mongo:6.0.13
+
+  server:
+    image: registry.gitlab.com/openid/conformance-suite:${SUITE_TAG}
+    environment:
+      BASE_URL: https://suite:8443
+      BASE_MTLS_URL: https://suite:8444
+      MONGODB_HOST: mongodb
+      SPRING_PROFILES_ACTIVE: dev
+      OIDC_GOOGLE_CLIENTID: unused
+      OIDC_GOOGLE_SECRET: unused
+      OIDC_GITLAB_CLIENTID: unused
+      OIDC_GITLAB_SECRET: unused
+    depends_on: [mongodb]
+
+  nginx:
+    image: registry.gitlab.com/openid/conformance-suite/nginx:${SUITE_TAG}
+    networks:
+      default:
+        aliases: [suite]
+    depends_on: [server]
+
+  keycloak-official: &keycloak
+    build:
+      context: ${WORK}/official
+      dockerfile: ${CONFORMANCE}/Dockerfile.keycloak
+    volumes:
+      - ${WORK}/certs:/certs:ro
+      - ${WORK}/official/realm.json:/opt/keycloak/data/import/conformance-realm.json:ro
+    command:
+      - start-dev
+      - --import-realm
+      - --http-host=0.0.0.0
+      - --https-certificate-file=/certs/cert.pem
+      - --https-certificate-key-file=/certs/key.pem
+      - --hostname=https://keycloak-official:8443
+
+  keycloak-oidc4ac:
+    <<: *keycloak
+    build:
+      context: ${WORK}/oidc4ac
+      dockerfile: ${CONFORMANCE}/Dockerfile.keycloak
+    volumes:
+      - ${WORK}/certs:/certs:ro
+      - ${WORK}/oidc4ac/realm.json:/opt/keycloak/data/import/conformance-realm.json:ro
+    command:
+      - start-dev
+      - --features=oidc4ac:v1,admin-fine-grained-authz:v2
+      - --import-realm
+      - --http-host=0.0.0.0
+      - --https-certificate-file=/certs/cert.pem
+      - --https-certificate-key-file=/certs/key.pem
+      - --hostname=https://keycloak-oidc4ac:8443
+
+  runner:
+    profiles: ["run"]
+    build:
+      context: ${WORK}
+      dockerfile: ${CONFORMANCE}/Dockerfile.runner
+    user: ${RUN_AS}
+    environment:
+      CONFORMANCE_SERVER: https://suite:8443/
+      CONFORMANCE_SERVER_MTLS: https://suite:8444/
+      CONFORMANCE_DEV_MODE: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ${WORK}/suite/scripts:/scripts:ro
+      - ${WORK}:/work

@@ -1,0 +1,8 @@
+# Keycloak from a distribution archive, on the laboratory's base image.
+FROM eclipse-temurin:21-jre-jammy@sha256:3097cbbebb7d490494a98aed2301f284b38f79eba158eef098c6fc8c8af11c23
+COPY keycloak.tar.gz /tmp/keycloak.tar.gz
+RUN mkdir -p /opt/keycloak \
+    && tar -xzf /tmp/keycloak.tar.gz -C /opt/keycloak --strip-components=1 \
+    && rm /tmp/keycloak.tar.gz \
+    && mkdir -p /opt/keycloak/data/import
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh"]
