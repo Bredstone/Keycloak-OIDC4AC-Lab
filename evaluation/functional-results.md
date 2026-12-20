@@ -1,26 +1,26 @@
 # Functional test results
 
-Implementation: Bredstone/keycloak-OIDC4AC d8150249783a11f17769271c1ade9f881b837c6f
-Laboratory: Bredstone/Keycloak-OIDC4AC-Lab 782f01b (master)
-Host: Linux 7.0.0-38-generic, executed on 2026-10-29
+Implementation: Bredstone/keycloak-OIDC4AC ef199eb5e57073a1f16bbef856eece4dfa216886
+Laboratory: Bredstone/Keycloak-OIDC4AC-Lab a14e671 (master)
+Host: Linux 7.0.0-48-generic, executed on 2026-12-18 (laboratory suites) and 2026-12-20 (unit tests)
 
 ## Unit tests (OIDC4AC classes in the services module)
-- Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in org.keycloak.authentication.authenticators.oidc4ac.OIDC4ACFactorPlannerAuthenticatorTest
-- Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.keycloak.protocol.oidc4ac.AmrDetailsRequestParserTest
-- Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in org.keycloak.protocol.oidc4ac.OIDC4ACRealmSettingsTest
-- Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in org.keycloak.protocol.oidc4ac.OIDC4ACReauthenticationTest
-- Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in org.keycloak.protocol.oidc4ac.delivery.AmrDetailsProjectionTest
-- Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.keycloak.protocol.oidc4ac.disclosure.OIDC4ACDisclosurePolicyTest
-- Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.keycloak.protocol.oidc4ac.discovery.CustomAuthenticationMethodDetailsProviderTest
+- Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.152 s -- in org.keycloak.authentication.authenticators.oidc4ac.OIDC4ACFactorPlannerAuthenticatorTest
+- Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in org.keycloak.protocol.oidc4ac.AmrDetailsRequestParserTest
+- Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.keycloak.protocol.oidc4ac.OIDC4ACRealmSettingsTest
+- Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in org.keycloak.protocol.oidc4ac.OIDC4ACReauthenticationTest
+- Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in org.keycloak.protocol.oidc4ac.delivery.AmrDetailsProjectionTest
+- Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.keycloak.protocol.oidc4ac.disclosure.OIDC4ACDisclosurePolicyTest
+- Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.keycloak.protocol.oidc4ac.discovery.CustomAuthenticationMethodDetailsProviderTest
 - Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.keycloak.protocol.oidc4ac.discovery.OIDC4ACDiscoveryMetadataTest
 - Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.keycloak.protocol.oidc4ac.error.OIDC4ACAuthenticationFailureBridgeTest
 - Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.keycloak.protocol.oidc4ac.event.AuthenticationEventSnapshotCodecTest
-- Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in org.keycloak.protocol.oidc4ac.event.AuthenticationEventSnapshotStoreTest
+- Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.keycloak.protocol.oidc4ac.event.AuthenticationEventSnapshotStoreTest
 - Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.keycloak.protocol.oidc4ac.flow.AuthenticationFactorFallbackPolicyTest
-- Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.keycloak.protocol.oidc4ac.flow.AuthenticationFactorPlanPlannerTest
-- Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in org.keycloak.protocol.oidc4ac.flow.AuthenticationFactorPlanStoreTest
-- Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in org.keycloak.protocol.oidc4ac.providers.NativeAuthenticationMethodDetailsProviderTest
-Total: Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
+- Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.keycloak.protocol.oidc4ac.flow.AuthenticationFactorPlanPlannerTest
+- Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in org.keycloak.protocol.oidc4ac.flow.AuthenticationFactorPlanStoreTest
+- Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.keycloak.protocol.oidc4ac.providers.NativeAuthenticationMethodDetailsProviderTest
+Total: Tests run: 62, Failures: 0, Errors: 0, Skipped: 0
 
 ## Laboratory suites
 - PASS  discovery and visual-workbench request handling
@@ -29,6 +29,7 @@ Total: Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
 - PASS  client and redirect validation
 - PASS  configured factor flow is visible to the admin API
 - PASS  realm and client disclosure policy
+- PASS  optional fields wait for a request by default
 - PASS  query, fragment, and form_post error modes
 - PASS  JARM error response mode
 - PASS  essential password, freshness, and refresh snapshot
@@ -60,7 +61,7 @@ Total: Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
 - PASS  ordinary SSO reuse without OIDC4AC claims
 - PASS  OIDC4AC SSO reuse preserves execution time
 - PASS  concurrent grants retain isolated projections
-- PASS  37 end-to-end scenarios
+- PASS  38 end-to-end scenarios
 - PASS feature-disabled discovery and authorization regression
 - PASS  register passkey and authorize pwd + OTP + pop
 - PASS  browser SSO reauthentication for a stronger request
@@ -72,3 +73,5 @@ Total: Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
 - PASS  runtime one_of fallback after a retryable pop failure
 - PASS  explicit user cancellation returns access_denied
 - PASS  9 browser authentication scenarios
+- PASS online refresh succeeds and omits amr_details after the snapshot is lost
+- PASS offline refresh succeeds and omits amr_details after the snapshot is lost

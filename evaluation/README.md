@@ -5,18 +5,21 @@ compatibility, and quantitative evaluation of OIDC4AC reported in the
 dissertation *Extending OpenID Connect for Context-Aware Authentication*
 (Section 7). It is an audit artifact, not a claim of production performance.
 
-All recorded results used the implementation at commit
-[`d815024`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/d8150249783a11f17769271c1ade9f881b837c6f),
-which precedes the one now pinned by this laboratory. To repeat them with that
-version, check out laboratory commit `9e0aa74`. Every script runs from the repository root
-and uses its own Docker Compose project, so it does not stop a laboratory
-started with `./dev.sh`.
+The functional, compatibility, and message-size results used the implementation
+at commit [`ef199eb`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/ef199eb5e57073a1f16bbef856eece4dfa216886),
+the one pinned by this laboratory. The processing times used its predecessor
+[`d815024`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/d8150249783a11f17769271c1ade9f881b837c6f);
+to repeat them with that version, check out laboratory commit `9e0aa74`. The
+two versions differ in which optional fields are sent to requests that do not
+name them, in the administration console's disclosure settings, and in tests.
+Every script runs from the repository root and uses its own Docker Compose
+project, so it does not stop a laboratory started with `./dev.sh`.
 
 ## Functional results
 
-`functional-results.md` records the unit tests (59), the laboratory's HTTP
-scenarios (37), regression scenario (1), and browser scenarios (9), all
-passing. The laboratory's suites are described in [Testing and
+`functional-results.md` records the unit tests (62), the laboratory's HTTP
+scenarios (38), regression scenario (1), and browser scenarios (9), and the
+two restart checks, all passing. The laboratory's suites are described in [Testing and
 reproducibility](../docs/testing.md).
 
 ## Compatibility matrix

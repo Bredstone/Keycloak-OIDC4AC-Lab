@@ -59,16 +59,16 @@
       {
         "amr_identifier": "pwd",
         "amr_metadata": {
-          "time": "2026-10-30T18:41:36Z",
-          "iss": "http://localhost:8186/realms/oidc4ac",
           "location": {
             "ip_address": "127.0.0.1"
-          }
+          },
+          "time": "2026-12-20T15:09:08Z",
+          "iss": "http://localhost:8186/realms/oidc4ac"
         },
         "amr_properties": {
-          "pwd_iterations": 5,
           "pwd_derivation_algorithm": "argon2",
-          "pwd_last_updated_at": "2026-10-30T18:41:31.881Z"
+          "pwd_last_updated_at": "2026-12-20T15:09:02.972Z",
+          "pwd_iterations": 5
         }
       }
     ],
@@ -232,49 +232,49 @@
       {
         "amr_identifier": "pwd",
         "amr_metadata": {
-          "time": "2026-10-30T18:41:37Z",
-          "iss": "http://localhost:8186/realms/oidc4ac",
           "location": {
             "ip_address": "127.0.0.1"
-          }
+          },
+          "time": "2026-12-20T15:09:09Z",
+          "iss": "http://localhost:8186/realms/oidc4ac"
         },
         "amr_properties": {
-          "pwd_iterations": 5,
           "pwd_derivation_algorithm": "argon2",
-          "pwd_last_updated_at": "2026-10-30T18:41:31.881Z"
+          "pwd_last_updated_at": "2026-12-20T15:09:02.972Z",
+          "pwd_iterations": 5
         }
       },
       {
         "amr_identifier": "otp",
         "amr_metadata": {
-          "time": "2026-10-30T18:42:00Z",
-          "iss": "http://localhost:8186/realms/oidc4ac",
           "location": {
             "ip_address": "127.0.0.1"
-          }
+          },
+          "time": "2026-12-20T15:09:30Z",
+          "iss": "http://localhost:8186/realms/oidc4ac"
         },
         "amr_properties": {
-          "otp_format": "numeric",
           "otp_length": 6,
           "otp_delivery_method": "app",
           "otp_algorithm": "TOTP",
-          "otp_time_to_live": 30
+          "otp_time_to_live": 30,
+          "otp_format": "numeric"
         }
       },
       {
+        "amr_identifier": "pop",
         "amr_metadata": {
-          "time": "2026-10-30T18:42:00Z",
-          "iss": "http://localhost:8186/realms/oidc4ac",
           "location": {
             "ip_address": "127.0.0.1"
-          }
-        },
-        "amr_identifier": "pop"
+          },
+          "time": "2026-12-20T15:09:30Z",
+          "iss": "http://localhost:8186/realms/oidc4ac"
+        }
       },
       {
         "amr_identifier": "email",
         "amr_metadata": {
-          "time": "2026-10-30T18:42:05Z"
+          "time": "2026-12-20T15:09:35Z"
         },
         "amr_properties": {
           "email_verification_method": "code"
