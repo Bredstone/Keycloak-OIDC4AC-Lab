@@ -6,11 +6,15 @@ dissertation *Extending OpenID Connect for Context-Aware Authentication*
 (Section 7). It is an audit artifact, not a claim of production performance.
 
 The functional, compatibility, conformance, and message-size results used the implementation
-at commit [`ef199eb`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/ef199eb5e57073a1f16bbef856eece4dfa216886),
-the one pinned by this laboratory. The processing times used its predecessor
+at commit [`ef199eb`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/ef199eb5e57073a1f16bbef856eece4dfa216886).
+This laboratory pins the later commit
+[`5cbda01`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/5cbda013d6b4bf95418af5184ea37f8976043a28),
+which differs from it only in an integration test and a type assertion in
+the administration console, so both build the same server. The processing times used
+the predecessor of `ef199eb`,
 [`d815024`](https://github.com/Bredstone/keycloak-OIDC4AC/commit/d8150249783a11f17769271c1ade9f881b837c6f);
-to repeat them with that version, check out laboratory commit `9e0aa74`. The
-two versions differ in which optional fields are sent to requests that do not
+to repeat them with that version, check out laboratory commit `9e0aa74`.
+`d815024` and `ef199eb` differ in which optional fields are sent to requests that do not
 name them, in the administration console's disclosure settings, and in tests.
 Every script runs from the repository root and uses its own Docker Compose
 project, so it does not stop a laboratory started with `./dev.sh`.
